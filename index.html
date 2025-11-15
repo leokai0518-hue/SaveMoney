@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Investment Strategy Builder</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <div class="brand">
+          <div class="logo">💼</div>
+          <div>
+            <h1>Investment Strategy Builder</h1>
+            <p>Create a confident plan for your money in just a few steps.</p>
+          </div>
+        </div>
+        <button class="ghost-button" id="start-new-plan" type="button">
+          Start new plan
+        </button>
+      </header>
+
+      <section class="banner hidden" id="welcome-back">
+        <div>
+          <h2>Welcome back!</h2>
+          <p>Your last strategy is saved locally. Continue where you left off?</p>
+        </div>
+        <div class="banner-actions">
+          <button class="primary-button" id="continue-plan" type="button">
+            Continue plan
+          </button>
+          <button class="ghost-button" id="dismiss-plan" type="button">
+            Start fresh
+          </button>
+        </div>
+      </section>
+
+      <div class="content">
+        <nav class="steps">
+          <button class="step active" data-target="input-screen">
+            1. Inputs
+          </button>
+          <button class="step" data-target="overview-screen">
+            2. Overview
+          </button>
+          <button class="step" data-target="breakdown-screen">
+            3. Breakdown
+          </button>
+          <button class="step" data-target="action-screen">
+            4. Action Plan
+          </button>
+        </nav>
+
+        <section class="screen" id="input-screen" aria-labelledby="inputs-title">
+          <h2 id="inputs-title">Tell us about your portfolio</h2>
+
+          <div class="preset-grid">
+            <article class="preset-card" data-preset="sleepWell">
+              <h3>🛡 Sleep-Well Portfolio</h3>
+              <dl>
+                <div><dt>Risk</dt><dd>Low</dd></div>
+                <div><dt>Type</dt><dd>Conservative</dd></div>
+                <div><dt>Amount</dt><dd>$50,000</dd></div>
+              </dl>
+              <p>Focus on capital preservation with a stable income tilt.</p>
+            </article>
+            <article class="preset-card" data-preset="balanced">
+              <h3>⚖ Balanced Builder</h3>
+              <dl>
+                <div><dt>Risk</dt><dd>Moderate</dd></div>
+                <div><dt>Type</dt><dd>Moderate</dd></div>
+                <div><dt>Amount</dt><dd>$100,000</dd></div>
+              </dl>
+              <p>Blend growth and safety for long-term investors.</p>
+            </article>
+            <article class="preset-card" data-preset="growth">
+              <h3>🚀 Growth Chaser</h3>
+              <dl>
+                <div><dt>Risk</dt><dd>High</dd></div>
+                <div><dt>Type</dt><dd>Aggressive Growth</dd></div>
+                <div><dt>Amount</dt><dd>$50,000</dd></div>
+              </dl>
+              <p>Higher upside potential with meaningful volatility.</p>
+            </article>
+            <article class="preset-card" data-preset="yolo">
+              <h3>🎲 YOLO Slice</h3>
+              <dl>
+                <div><dt>Risk</dt><dd>High</dd></div>
+                <div><dt>Type</dt><dd>Speculative</dd></div>
+                <div><dt>Amount</dt><dd>$10,000</dd></div>
+              </dl>
+              <p>High-risk, high-reward exposure for play money only.</p>
+            </article>
+          </div>
+
+          <form id="input-form" novalidate>
+            <fieldset>
+              <legend>Risk level</legend>
+              <div class="slider-group">
+                <input
+                  type="range"
+                  id="risk-slider"
+                  min="0"
+                  max="100"
+                  step="1"
+                  value="50"
+                />
+                <div class="slider-marks">
+                  <span>0</span>
+                  <span>20</span>
+                  <span>50</span>
+                  <span>80</span>
+                  <span>100</span>
+                </div>
+              </div>
+              <div class="select-row">
+                <label for="risk-select" class="sr-only">Risk level</label>
+                <select id="risk-select">
+                  <option value="low">Low</option>
+                  <option value="moderate" selected>Moderate</option>
+                  <option value="high">High</option>
+                </select>
+                <p class="helper" id="risk-helper">
+                  Balanced between growth and stability.
+                </p>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Portfolio type</legend>
+              <label for="portfolio-type" class="sr-only">Portfolio type</label>
+              <select id="portfolio-type">
+                <option value="conservative">Conservative</option>
+                <option value="moderate" selected>Moderate</option>
+                <option value="aggressive">Aggressive Growth</option>
+                <option value="speculative">Speculative</option>
+              </select>
+              <p class="helper" id="portfolio-helper">
+                Blend of growth and safety.
+              </p>
+            </fieldset>
+
+            <fieldset>
+              <legend>Total portfolio amount</legend>
+              <div class="slider-with-input">
+                <input
+                  type="range"
+                  id="amount-slider"
+                  min="1000"
+                  max="2000000"
+                  step="1000"
+                  value="100000"
+                />
+                <div class="amount-input">
+                  <span>$</span>
+                  <input
+                    type="number"
+                    id="amount-input"
+                    min="1000"
+                    max="2000000"
+                    step="1000"
+                    value="100000"
+                  />
+                </div>
+              </div>
+            </fieldset>
+
+            <details class="advanced">
+              <summary>
+                <span class="toggle-icon">▸</span> Show advanced options
+              </summary>
+              <div class="advanced-content">
+                <label for="monthly-contribution">Monthly contribution (optional)</label>
+                <input
+                  type="number"
+                  id="monthly-contribution"
+                  min="0"
+                  step="100"
+                  placeholder="500"
+                />
+                <label for="current-holdings">Current holdings (optional)</label>
+                <textarea
+                  id="current-holdings"
+                  rows="4"
+                  placeholder="Paste tickers and amounts for future rebalance suggestions"
+                ></textarea>
+                <p class="helper small">Optional – future updates will use this for rebalance guidance.</p>
+              </div>
+            </details>
+
+            <button type="submit" class="primary-button">Generate strategy</button>
+          </form>
+        </section>
+
+        <section class="screen hidden" id="overview-screen" aria-labelledby="overview-title">
+          <div class="screen-header">
+            <div>
+              <h2 id="overview-title">Allocation overview</h2>
+              <p>High-level buckets, risk cues, and a quick comparison to a conservative mix.</p>
+            </div>
+            <div class="inline-actions">
+              <label class="switch">
+                <input type="checkbox" id="compare-toggle" />
+                <span class="slider"></span>
+              </label>
+              <span class="switch-label">Compare with Conservative Template</span>
+            </div>
+          </div>
+
+          <div class="overview-grid">
+            <div class="chart-card">
+              <canvas id="bucket-chart" aria-label="Allocation chart" role="img"></canvas>
+            </div>
+            <div class="bucket-cards" id="bucket-cards"></div>
+          </div>
+
+          <div class="risk-card">
+            <div class="risk-heading">
+              <h3>Risk Level: <span id="risk-score"></span></h3>
+              <p id="risk-score-description"></p>
+            </div>
+            <div class="risk-bar">
+              <span>Lower swings</span>
+              <div class="risk-gradient">
+                <div class="risk-marker" id="risk-marker" aria-hidden="true"></div>
+              </div>
+              <span>Bigger swings</span>
+            </div>
+            <p class="helper small">
+              In bad years, high-growth portfolios can drop 30–50% on paper. That’s normal, not a bug.
+            </p>
+          </div>
+
+          <div class="comparison hidden" id="comparison">
+            <h3>Template comparison</h3>
+            <div class="comparison-bars">
+              <div class="comparison-row">
+                <span>Conservative</span>
+                <div class="bar" data-type="conservative"></div>
+              </div>
+              <div class="comparison-row">
+                <span>Your plan</span>
+                <div class="bar" data-type="current"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen hidden" id="breakdown-screen" aria-labelledby="breakdown-title">
+          <h2 id="breakdown-title">Detailed breakdown</h2>
+          <p class="lead">Explore the core building blocks and optional tilts in your plan.</p>
+          <div id="bucket-breakdown" class="accordion"></div>
+        </section>
+
+        <section class="screen hidden" id="action-screen" aria-labelledby="action-title">
+          <div class="screen-header">
+            <div>
+              <h2 id="action-title">Action plan</h2>
+              <p>Tick items off as you execute your strategy and review behavioral guardrails.</p>
+            </div>
+            <button class="ghost-button" type="button" id="copy-plan">Copy plan to clipboard</button>
+          </div>
+          <div class="action-grid">
+            <div class="checklist-card">
+              <h3>Shopping list</h3>
+              <ul id="checklist" class="checklist"></ul>
+              <p id="position-count" class="helper"></p>
+              <p class="helper warning hidden" id="position-warning"></p>
+            </div>
+            <div class="behavior-card">
+              <h3>Behavioral rules</h3>
+              <ul>
+                <li>Rebalance every 6–12 months to bring allocations back to your targets above.</li>
+                <li>Try not to let any single risky asset exceed 10% of your total portfolio.</li>
+                <li>Keep 3–6 months of living expenses in cash outside this portfolio.</li>
+                <li>Before increasing risk, ask yourself: “If this dropped 30%, could I still sleep at night?”</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="app-footer">
+        <p>
+          This tool stores your preferences locally on your device. Nothing is uploaded.
+          Investment decisions carry risk—use this as an educational starting point, not financial advice.
+        </p>
+      </footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
